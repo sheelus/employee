@@ -1,0 +1,20 @@
+{%extends 'base.html'%}
+{%block content %}
+<div class="container w-50 p-5">
+<h1>Employee list</h1>
+<table class="table text-primary">
+    <tr><th>Image</th><th>ID</th><th>Name</th></tr>
+{% for i in employees%}
+    <tr>
+        <td>{% if i.image %}
+            <img src="{{i.image.url}}" height="100px" width="100px">
+        </td>
+        {% else %}
+        <p>No Image</p>{% endif %}
+        <td>{{i.empid}}</td>
+        <td>{{i.empname}}</td>
+        <td><a href="{% url 'details' i.id %}" class="btn btn-light">View Details</a></td>
+    </tr>
+{% endfor %}
+</table></div>
+{% endblock %}

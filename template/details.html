@@ -1,0 +1,25 @@
+{%extends 'base.html'%}
+{%block content %}
+<!--<h1>Details</h1>-->
+<div class="container mt-3 p-5 text-primary">
+    <h2 class="mb-3 mt-3 text-center"> Employee Details</h2>
+<div class="card mb-3 mx-auto text-danger" style="max-width:70%;">
+  <div class="row g-0">
+    <div class="col-md-6">
+      <img src="{{employees.image.url}}" class="rounded-start" height="300px" width="100%" alt="...">
+    </div>
+    <div class="col-md-6 mt-3">
+      <div class="card-body">
+        <h5 class="card-title mt-3">EmployeeName:{{employees.empname}}</h5>
+        <p class="card-text mt-3">Department:{{employees.deptname}}</p>
+          <p class="card-text mt-3">Salary:{{employees.salary}}</p>
+          <p class="card-text mt-3">Designation:{{employees.designation}}</p>
+        <div class="d-flex justify-content-between">
+          <a href="{% url 'edit' employees.id %} " class="btn btn-primary">Update</a>
+         <a href="{% url 'delete' employees.id %}" class="btn btn-primary">Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+{% endblock %}
